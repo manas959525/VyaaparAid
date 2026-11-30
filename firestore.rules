@@ -1,0 +1,332 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'mannii3131@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isStoreOwner(storeId) {
+      return isVerifiedUser() && request.auth.uid == storeId;
+    }
+
+    function isStoreResourceOwner(storeId) {
+      return isStoreOwner(storeId) && existing().ownerUid == request.auth.uid;
+    }
+
+    function storeExistsForOwner(storeId) {
+      return exists(/databases/$(database)/documents/stores/$(storeId)) &&
+        get(/databases/$(database)/documents/stores/$(storeId)).data.ownerUid == request.auth.uid;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidStoreProfile(data, storeId) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'name', 'ownerName', 'gstEnabled',
+          'language', 'isDemo', 'openingCashPaise', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'name', 'hindiName', 'ownerName', 'phone',
+          'address', 'city', 'gstin', 'gstEnabled', 'language',
+          'isDemo', 'openingCashPaise', 'avatarUrl', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == storeId &&
+        isValidId(data.ownerUid) &&
+        data.ownerUid == request.auth.uid &&
+        isValidString(data.name, 1, 120) &&
+        (!('hindiName' in data) || isValidString(data.hindiName, 0, 120)) &&
+        isValidString(data.ownerName, 1, 100) &&
+        (!('phone' in data) || isValidString(data.phone, 0, 30)) &&
+        (!('address' in data) || isValidString(data.address, 0, 240)) &&
+        (!('city' in data) || isValidString(data.city, 0, 80)) &&
+        (!('gstin' in data) || isValidString(data.gstin, 0, 20)) &&
+        data.gstEnabled is bool &&
+        data.language in ['hi', 'en'] &&
+        data.isDemo is bool &&
+        data.openingCashPaise is int &&
+        data.openingCashPaise >= 0 &&
+        (!('avatarUrl' in data) || isValidString(data.avatarUrl, 0, 500)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidProduct(data, productId) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'name', 'category', 'sku',
+          'purchasePricePaise', 'sellingPricePaise', 'gstRatePercent',
+          'quantity', 'unit', 'minStockLevel', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'name', 'hindiAliases', 'category', 'brand',
+          'sku', 'barcode', 'purchasePricePaise', 'sellingPricePaise',
+          'gstRatePercent', 'quantity', 'unit', 'supplierId', 'supplierName',
+          'minStockLevel', 'expiryDate', 'batchNumber', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == productId &&
+        isValidId(data.ownerUid) &&
+        data.ownerUid == request.auth.uid &&
+        isValidString(data.name, 1, 140) &&
+        (!('hindiAliases' in data) || (
+          data.hindiAliases is list &&
+          data.hindiAliases.size() <= 16 &&
+          (data.hindiAliases.size() == 0 || isValidString(data.hindiAliases[0], 1, 80))
+        )) &&
+        isValidString(data.category, 1, 80) &&
+        (!('brand' in data) || isValidString(data.brand, 0, 80)) &&
+        isValidString(data.sku, 1, 60) &&
+        (!('barcode' in data) || isValidString(data.barcode, 0, 64)) &&
+        data.purchasePricePaise is int && data.purchasePricePaise >= 0 &&
+        data.sellingPricePaise is int && data.sellingPricePaise >= 0 &&
+        data.gstRatePercent is number && data.gstRatePercent >= 0 && data.gstRatePercent <= 28 &&
+        data.quantity is number && data.quantity >= 0 &&
+        isValidString(data.unit, 1, 30) &&
+        (!('supplierId' in data) || isValidString(data.supplierId, 0, 128)) &&
+        (!('supplierName' in data) || isValidString(data.supplierName, 0, 120)) &&
+        data.minStockLevel is number && data.minStockLevel >= 0 &&
+        (!('expiryDate' in data) || isValidString(data.expiryDate, 0, 30)) &&
+        (!('batchNumber' in data) || isValidString(data.batchNumber, 0, 60)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidCustomer(data, customerId) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'name', 'balancePaise', 'creditLimitPaise',
+          'loyaltyPoints', 'lastActivityAt', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'name', 'phone', 'balancePaise', 'creditLimitPaise',
+          'loyaltyPoints', 'lastActivityAt', 'dueDate', 'notes', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == customerId &&
+        isValidId(data.ownerUid) &&
+        data.ownerUid == request.auth.uid &&
+        isValidString(data.name, 1, 120) &&
+        (!('phone' in data) || isValidString(data.phone, 0, 30)) &&
+        data.balancePaise is int && data.balancePaise >= 0 &&
+        data.creditLimitPaise is int && data.creditLimitPaise >= 0 &&
+        data.loyaltyPoints is int && data.loyaltyPoints >= 0 &&
+        isValidString(data.lastActivityAt, 1, 60) &&
+        (!('dueDate' in data) || isValidString(data.dueDate, 0, 30)) &&
+        (!('notes' in data) || isValidString(data.notes, 0, 300)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidSale(data, saleId) {
+      return data.keys().hasAll([
+          'id', 'ownerUid', 'invoiceNumber', 'timestamp', 'items',
+          'subtotalPaise', 'discountPaise', 'taxPaise', 'totalPaise', 'cogsPaise',
+          'paymentMethod', 'paymentBreakdown', 'paymentVerified', 'source',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerUid', 'clientTxId', 'invoiceNumber', 'timestamp',
+          'customerId', 'customerName', 'items', 'subtotalPaise', 'discountPaise',
+          'taxPaise', 'totalPaise', 'cogsPaise', 'paymentMethod', 'paymentBreakdown',
+          'paymentVerified', 'source', 'isReversed', 'reversalOfId', 'note',
+          'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        data.id == saleId &&
+        isValidId(data.ownerUid) &&
+        data.ownerUid == request.auth.uid &&
+        (!('clientTxId' in data) || isValidString(data.clientTxId, 0, 128)) &&
+        isValidString(data.invoiceNumber, 1, 64) &&
+        isValidString(data.timestamp, 1, 60) &&
+        (!('customerId' in data) || isValidString(data.customerId, 0, 128)) &&
+        (!('customerName' in data) || isValidString(data.customerName, 0, 120)) &&
+        data.items is list && data.items.size() <= 100 &&
+        (data.items.size() == 0 || data.items[0] is map) &&
+        data.subtotalPaise is int &&
+        data.discountPaise is int &&
+        data.taxPaise is int &&
+        data.totalPaise is int &&
+        data.cogsPaise is int &&
+        data.paymentMethod in ['cash', 'upi', 'card', 'bank_transfer', 'credit', 'split'] &&
+        data.paymentBreakdown is map &&
+        data.paymentVerified is bool &&
+        data.source in ['Voice', 'Offline Voice Entry', 'Imported Record', 'Manual Entry', 'Correction'] &&
+        (!('isReversed' in data) || data.isReversed is bool) &&
+        (!('reversalOfId' in data) || isValidString(data.reversalOfId, 0, 128)) &&
+        (!('note' in data) || isValidString(data.note, 0, 400)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidLedgerRecord(data, recordId) {
+      return data.keys().hasAll(['id', 'ownerUid', 'kind', 'payload', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'ownerUid', 'kind', 'payload', 'createdAt', 'updatedAt']) &&
+        isValidId(data.id) &&
+        data.id == recordId &&
+        isValidId(data.ownerUid) &&
+        data.ownerUid == request.auth.uid &&
+        data.kind in [
+          'expense', 'credit_entry', 'cashbook', 'cash_closing',
+          'purchase_order', 'reminder', 'tax_record', 'activity_log',
+          'voice_history', 'inventory_movement', 'supplier', 'campaign'
+        ] &&
+        data.payload is map &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Bootstrapped connection check doc
+    match /test/connection {
+      allow get: if isSignedIn();
+    }
+
+    // Admin registry (server/console managed only)
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && request.auth.uid == adminUid;
+    }
+
+    // Store Root (PII isolated strictly to owner or verified admin)
+    match /stores/{storeId} {
+      allow get: if isValidId(storeId) && (isStoreResourceOwner(storeId) || isAdmin());
+      allow list: if isVerifiedUser() && existing().ownerUid == request.auth.uid;
+      allow create: if isValidId(storeId) &&
+        isStoreOwner(storeId) &&
+        isValidStoreProfile(incoming(), storeId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(storeId) &&
+        isValidStoreProfile(incoming(), storeId) &&
+        (isAdmin() || isStoreResourceOwner(storeId)) &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'hindiName', 'ownerName', 'phone', 'address', 'city',
+          'gstin', 'gstEnabled', 'language', 'isDemo', 'openingCashPaise',
+          'avatarUrl', 'updatedAt'
+        ]);
+      allow delete: if isValidId(storeId) && isStoreResourceOwner(storeId);
+
+      // Products subcollection
+      match /products/{productId} {
+        allow get: if isValidId(storeId) && isValidId(productId) && (isStoreResourceOwner(storeId) || isAdmin());
+        allow list: if isVerifiedUser() && existing().ownerUid == request.auth.uid;
+        allow create: if isValidId(storeId) && isValidId(productId) &&
+          isStoreOwner(storeId) &&
+          isValidProduct(incoming(), productId) &&
+          storeExistsForOwner(storeId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(storeId) && isValidId(productId) &&
+          isValidProduct(incoming(), productId) &&
+          (isAdmin() || isStoreResourceOwner(storeId)) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'hindiAliases', 'category', 'brand', 'sku', 'barcode',
+            'purchasePricePaise', 'sellingPricePaise', 'gstRatePercent',
+            'quantity', 'unit', 'supplierId', 'supplierName',
+            'minStockLevel', 'expiryDate', 'batchNumber', 'updatedAt'
+          ]);
+        allow delete: if isValidId(storeId) && isValidId(productId) && isStoreResourceOwner(storeId);
+      }
+
+      // Customers subcollection (PII isolated to store owner)
+      match /customers/{customerId} {
+        allow get: if isValidId(storeId) && isValidId(customerId) && (isStoreResourceOwner(storeId) || isAdmin());
+        allow list: if isVerifiedUser() && existing().ownerUid == request.auth.uid;
+        allow create: if isValidId(storeId) && isValidId(customerId) &&
+          isStoreOwner(storeId) &&
+          isValidCustomer(incoming(), customerId) &&
+          storeExistsForOwner(storeId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(storeId) && isValidId(customerId) &&
+          isValidCustomer(incoming(), customerId) &&
+          (isAdmin() || isStoreResourceOwner(storeId)) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'phone', 'balancePaise', 'creditLimitPaise',
+            'loyaltyPoints', 'lastActivityAt', 'dueDate', 'notes', 'updatedAt'
+          ]);
+        allow delete: if isValidId(storeId) && isValidId(customerId) && isStoreResourceOwner(storeId);
+      }
+
+      // Sales subcollection (Terminal reversal protection)
+      match /sales/{saleId} {
+        allow get: if isValidId(storeId) && isValidId(saleId) && (isStoreResourceOwner(storeId) || isAdmin());
+        allow list: if isVerifiedUser() && existing().ownerUid == request.auth.uid;
+        allow create: if isValidId(storeId) && isValidId(saleId) &&
+          isStoreOwner(storeId) &&
+          isValidSale(incoming(), saleId) &&
+          storeExistsForOwner(storeId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(storeId) && isValidId(saleId) &&
+          isValidSale(incoming(), saleId) &&
+          (isAdmin() || (
+            isStoreResourceOwner(storeId) &&
+            (!('isReversed' in existing()) || existing().isReversed == false)
+          )) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['isReversed', 'updatedAt']);
+        allow delete: if isValidId(storeId) && isValidId(saleId) && isStoreResourceOwner(storeId);
+      }
+
+      // Partitioned ledger records subcollection
+      match /records/{recordId} {
+        allow get: if isValidId(storeId) && isValidId(recordId) && (isStoreResourceOwner(storeId) || isAdmin());
+        allow list: if isVerifiedUser() && existing().ownerUid == request.auth.uid;
+        allow create: if isValidId(storeId) && isValidId(recordId) &&
+          isStoreOwner(storeId) &&
+          isValidLedgerRecord(incoming(), recordId) &&
+          storeExistsForOwner(storeId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time;
+        allow update: if isValidId(storeId) && isValidId(recordId) &&
+          isValidLedgerRecord(incoming(), recordId) &&
+          (isAdmin() || isStoreResourceOwner(storeId)) &&
+          incoming().ownerUid == existing().ownerUid &&
+          incoming().kind == existing().kind &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['payload', 'updatedAt']);
+        allow delete: if isValidId(storeId) && isValidId(recordId) && isStoreResourceOwner(storeId);
+      }
+    }
+  }
+}

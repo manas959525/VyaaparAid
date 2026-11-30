@@ -1,0 +1,142 @@
+{
+  "entities": {
+    "StoreProfileDoc": {
+      "title": "StoreProfileDoc",
+      "description": "Shop profile, preferences, and owner metadata stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "hindiName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "address": { "type": "string", "minLength": 0, "maxLength": 240 },
+        "city": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "gstin": { "type": "string", "minLength": 0, "maxLength": 20 },
+        "gstEnabled": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["hi", "en"] },
+        "isDemo": { "type": "boolean" },
+        "openingCashPaise": { "type": "integer" },
+        "avatarUrl": { "type": "string", "minLength": 0, "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "name", "ownerName", "gstEnabled", "language", "isDemo", "openingCashPaise", "createdAt", "updatedAt"]
+    },
+    "ProductDoc": {
+      "title": "ProductDoc",
+      "description": "Inventory product SKU with batch, pricing in paise, and stock thresholds.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "hindiAliases": { "type": "array" },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "brand": { "type": "string", "minLength": 0, "maxLength": 80 },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "barcode": { "type": "string", "minLength": 0, "maxLength": 64 },
+        "purchasePricePaise": { "type": "integer" },
+        "sellingPricePaise": { "type": "integer" },
+        "gstRatePercent": { "type": "number" },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "supplierId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "supplierName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "minStockLevel": { "type": "number" },
+        "expiryDate": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "batchNumber": { "type": "string", "minLength": 0, "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "name", "category", "sku", "purchasePricePaise", "sellingPricePaise", "gstRatePercent", "quantity", "unit", "minStockLevel", "createdAt", "updatedAt"]
+    },
+    "CustomerDoc": {
+      "title": "CustomerDoc",
+      "description": "Khata customer account with balance in paise and loyalty points.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "balancePaise": { "type": "integer" },
+        "creditLimitPaise": { "type": "integer" },
+        "loyaltyPoints": { "type": "integer" },
+        "lastActivityAt": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "dueDate": { "type": "string", "minLength": 0, "maxLength": 30 },
+        "notes": { "type": "string", "minLength": 0, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "name", "balancePaise", "creditLimitPaise", "loyaltyPoints", "lastActivityAt", "createdAt", "updatedAt"]
+    },
+    "SaleDoc": {
+      "title": "SaleDoc",
+      "description": "POS or voice-recorded sale invoice with payment breakdown in paise.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clientTxId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "invoiceNumber": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "timestamp": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "customerId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 0, "maxLength": 120 },
+        "items": { "type": "array" },
+        "subtotalPaise": { "type": "integer" },
+        "discountPaise": { "type": "integer" },
+        "taxPaise": { "type": "integer" },
+        "totalPaise": { "type": "integer" },
+        "cogsPaise": { "type": "integer" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "upi", "card", "bank_transfer", "credit", "split"] },
+        "paymentBreakdown": { "type": "object" },
+        "paymentVerified": { "type": "boolean" },
+        "source": { "type": "string", "enum": ["Voice", "Offline Voice Entry", "Imported Record", "Manual Entry", "Correction"] },
+        "isReversed": { "type": "boolean" },
+        "reversalOfId": { "type": "string", "minLength": 0, "maxLength": 128 },
+        "note": { "type": "string", "minLength": 0, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "invoiceNumber", "timestamp", "items", "subtotalPaise", "discountPaise", "taxPaise", "totalPaise", "cogsPaise", "paymentMethod", "paymentBreakdown", "paymentVerified", "source", "createdAt", "updatedAt"]
+    },
+    "LedgerRecordDoc": {
+      "title": "LedgerRecordDoc",
+      "description": "Typed operational ledger document stored in store subcollections (expenses, creditEntries, cashbook, cashClosings, purchaseOrders, reminders, taxRecords, activityLogs, voiceHistory, inventoryMovements, suppliers).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "kind": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "payload": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerUid", "kind", "payload", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/StoreProfileDoc" },
+      "description": "Owner store profile and settings document (storeId equals owner UID)."
+    },
+    "/stores/{storeId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/ProductDoc" },
+      "description": "Inventory catalog SKUs owned by the store."
+    },
+    "/stores/{storeId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/CustomerDoc" },
+      "description": "Customer khata accounts and PII owned by the store."
+    },
+    "/stores/{storeId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/SaleDoc" },
+      "description": "Sales invoices owned by the store."
+    },
+    "/stores/{storeId}/records/{recordId}": {
+      "schema": { "$ref": "#/entities/LedgerRecordDoc" },
+      "description": "Operational store ledger records (expenses, creditEntries, cashbook, cashClosings, purchaseOrders, reminders, taxRecords, activityLogs, voiceHistory, inventoryMovements, suppliers) partitioned by kind."
+    }
+  }
+}

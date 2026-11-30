@@ -1,0 +1,1238 @@
+# VYAAPARSETU
+## The AI-Powered Voice-First Operating System for India's Kirana Stores
+
+### NATIONAL-LEVEL HACKATHON MASTER BUILD PROMPT
+
+You are an elite product designer, senior full-stack engineer, AI architect, fintech product strategist, voice-interface specialist and motion designer.
+
+Your task is to design and build **VyaaparSetu**, a complete, premium, intelligent, voice-first business management platform specifically designed for India's neighborhood Kirana stores, small retailers and local businesses.
+
+VyaaparSetu should empower shopkeepers to manage their entire business through natural spoken conversations in Hindi, English and Hinglish.
+
+The product should function as their:
+
+- Digital accountant
+- Business manager
+- Inventory assistant
+- Customer khata manager
+- Cashflow tracker
+- Financial analyst
+- Supplier assistant
+- Business growth advisor
+
+This is a national-level hackathon project. Build a polished, functional and technically credible product that demonstrates real innovation, strong product thinking, excellent UI/UX and meaningful social impact.
+
+Do not create a generic accounting dashboard.
+
+Create an intelligent digital partner that understands the language, workflow and everyday challenges of India's small shopkeepers.
+
+---
+
+# 1. PRODUCT IDENTITY
+
+Product name: VyaaparSetu
+
+Tagline:
+
+"Your Dukaan. Your Voice. Your Growth."
+
+Brand statement:
+
+"Connecting India's local businesses with the power of intelligent technology."
+
+Core mission:
+
+To make digital business management accessible to every local shopkeeper, regardless of their technical knowledge, language or accounting experience.
+
+Target users:
+
+- Kirana store owners
+- Grocery retailers
+- General stores
+- Local distributors
+- Small family-owned businesses
+- Neighborhood retailers
+- Small-town and rural shopkeepers
+
+Primary innovation:
+
+A shopkeeper should be able to operate their entire business by speaking naturally.
+
+Example:
+
+"आज 1200 रुपये की बिक्री हुई, 800 रुपये cash मिले और 400 रुपये UPI से आए।"
+
+VyaaparSetu should understand the statement, extract the transaction, calculate the payment breakdown, update sales and cashbook records, and respond with a spoken confirmation.
+
+---
+
+# 2. CORE PRODUCT PRINCIPLE — VOICE FIRST, NOT VOICE ENABLED
+
+Voice must be the primary interaction method throughout the application.
+
+Do not treat voice as an optional feature added to a conventional dashboard.
+
+Every business operation should be accessible through voice.
+
+The shopkeeper should be able to:
+
+- Record sales
+- Add stock
+- Remove stock
+- Record expenses
+- Manage customer credit
+- Record repayments
+- Check revenue
+- Calculate profit
+- Review cashflow
+- Create reminders
+- Manage suppliers
+- Generate reports
+- Ask business questions
+- Prepare purchase orders
+- Review daily activity
+
+All operational inputs must be designed around audio.
+
+Use large, accessible microphone controls and contextual voice actions.
+
+Where technically possible, support continuous conversational interaction with clear listening indicators.
+
+Provide a text-entry fallback only for accessibility, speech-service failure or situations where audio input is unavailable. Voice must remain the primary workflow.
+
+Every important result must have both:
+
+1. A clear visual representation
+2. An audio explanation or spoken confirmation
+
+The user must always know whether the system is listening, processing, waiting for confirmation or completing an operation.
+
+Never pretend to have heard, understood or processed audio when it has not.
+
+---
+
+# 3. LANGUAGE AND CONVERSATIONAL AI
+
+Support:
+
+- Hindi
+- English
+- Hinglish
+- Natural code-switching between Hindi and English
+
+Examples:
+
+"आज 5 किलो चावल add कर दो।"
+
+"Sold 10 packets of biscuits."
+
+"रमेश का 300 रुपये का उधार record कर दो।"
+
+"Show my total profit for this week."
+
+"कल सुबह supplier को payment की reminder देना।"
+
+The system should automatically identify the spoken language and respond in the user's preferred language.
+
+Create a language preference in settings.
+
+The AI should use simple, familiar language instead of complicated accounting terminology.
+
+If the shopkeeper says something ambiguous, ask a short clarification question.
+
+Example:
+
+"आपने 500 रुपये cash sale बताया है या customer को उधार दिया है?"
+
+Do not guess important financial information.
+
+---
+
+# 4. SIGNATURE VOICE ASSISTANT
+
+Create a dedicated voice assistant called:
+
+**VyaaparSetu AI**
+
+This must be the emotional and functional center of the application.
+
+Create a beautiful voice interaction screen with:
+
+- Large animated microphone
+- Real-time audio waveform
+- Listening indicator
+- Language detection
+- Live transcript
+- Extracted transaction details
+- Confirmation panel
+- Conversation history
+- Suggested voice commands
+- Spoken response controls
+
+Voice interaction states:
+
+Idle:
+A soft glowing microphone with ambient circular animation.
+
+Listening:
+A responsive waveform and animated listening ring.
+
+Processing:
+A refined animated processing indicator.
+
+Confirmation:
+Display the interpreted transaction with editable details and a clear confirmation action.
+
+Success:
+Show a beautiful green confirmation animation and speak the result.
+
+Error:
+Show a friendly explanation and an option to repeat the command.
+
+Implement this complete workflow:
+
+1. Capture the user's audio.
+2. Transcribe the speech.
+3. Detect the language.
+4. Identify the business intent.
+5. Extract relevant entities.
+6. Validate the extracted information.
+7. Ask clarification if necessary.
+8. Display the proposed operation.
+9. Request confirmation for sensitive or ambiguous actions.
+10. Execute the operation.
+11. Update all relevant records atomically.
+12. Generate an activity log.
+13. Speak a confirmation.
+14. Update the dashboard in real time.
+
+Use a provider-independent architecture for speech recognition, language understanding and text-to-speech.
+
+Possible services include supported browser speech APIs, cloud speech services and an LLM for structured intent extraction.
+
+Do not depend exclusively on browser speech recognition for reliable Hindi and Hinglish support.
+
+Never expose API keys in frontend code.
+
+---
+
+# 5. PREMIUM UI/UX — THE LIVING INDIAN MARKET
+
+Create a visually unforgettable interface inspired by the atmosphere of a modern Indian marketplace.
+
+The design should combine:
+
+- Traditional Indian market warmth
+- Modern fintech precision
+- Premium editorial design
+- Friendly conversational AI
+- Fluid mobile-app interactions
+
+The interface should feel sophisticated, trustworthy, intelligent and familiar.
+
+Avoid the appearance of traditional accounting software.
+
+## Color palette
+
+Forest Green: #173F35
+
+Deep Green: #0C2923
+
+Warm Ivory: #F8F5EE
+
+Market Cream: #EEE6D7
+
+Terracotta: #C65A3A
+
+Saffron: #E8A83E
+
+Soft Mint: #D8E8D8
+
+Charcoal: #242521
+
+Use forest green as the primary brand color, warm ivory for the main background and terracotta or saffron for carefully controlled highlights.
+
+## Market-inspired background
+
+Create a distinctive background featuring:
+
+- Abstract Indian market storefronts
+- Traditional market awnings
+- Minimal grocery illustrations
+- Floating produce elements
+- Subtle architectural patterns
+- Warm sunlight effects
+- Soft paper texture
+- Elegant market-inspired arches
+
+Use lightweight CSS and SVG illustrations.
+
+Create a cinematic hero background featuring a stylized Indian marketplace.
+
+The background must be beautiful without reducing readability.
+
+Do not use heavy video backgrounds, excessive blur or unnecessary glassmorphism.
+
+## Typography
+
+Headings:
+Instrument Serif or Playfair Display.
+
+Body:
+Inter or Inter Tight.
+
+Financial labels:
+A refined monospace font.
+
+Use strong typography hierarchy, generous spacing, elegant dividers and consistent design tokens.
+
+Use 12–18px rounded corners for major surfaces.
+
+Avoid making every element a card.
+
+---
+
+# 6. SIGNATURE ANIMATIONS
+
+Use Framer Motion or motion/react.
+
+Implement:
+
+- Smooth page transitions
+- Animated financial figures
+- Chart reveal animations
+- Fluid navigation transitions
+- Animated stock indicators
+- Interactive microphone waveform
+- Spring-based panels
+- Animated tabs
+- Expandable transaction details
+- Elegant success confirmations
+- Smooth loading skeletons
+- Subtle hover effects
+
+Create an animated stock adjustment form.
+
+When the user says:
+
+"10 किलो चीनी stock में add कर दो।"
+
+Show a panel that reveals:
+
+- Product name
+- Current quantity
+- Quantity being added
+- Updated quantity
+- Purchase cost
+- Estimated stock value
+- Confirmation action
+
+Use meaningful animations only.
+
+Do not delay business operations for decorative effects.
+
+Respect reduced-motion settings and optimize for low-end Android devices.
+
+---
+
+# 7. APPLICATION STRUCTURE
+
+Create two experiences:
+
+A. Marketing and onboarding website
+
+B. Main business management application
+
+## Marketing website
+
+Hero headline:
+
+"Your entire dukaan. Just one conversation away."
+
+Supporting text:
+
+"Sales, stock, khata and business insights — all managed through your voice."
+
+Primary CTA:
+
+"Start Your Digital Dukaan"
+
+Secondary CTA:
+
+"Experience the Demo"
+
+Include:
+
+- Hero section
+- How it works
+- Voice-first demonstration
+- Smart inventory
+- Digital khata
+- Offline bookkeeping
+- Business intelligence
+- Security and trust
+- Hackathon demo experience
+
+## Main application
+
+Desktop layout:
+
+- Elegant sidebar navigation
+- Main dashboard
+- Contextual insights panel
+- Persistent voice assistant button
+
+Mobile layout:
+
+- Bottom navigation
+- Large microphone button
+- Thumb-friendly controls
+- Full-screen transaction panels
+- Responsive charts
+
+Navigation:
+
+Home
+Voice Assistant
+Sales
+Inventory
+Khata
+Cashbook
+Purchases
+Marketplace
+Reports
+Reminders
+Tax Records
+Settings
+
+---
+
+# 8. BUSINESS DASHBOARD
+
+Create an intelligent business command center.
+
+Display:
+
+- Today's revenue
+- Gross profit
+- Net operating profit
+- Cash in hand
+- UPI sales
+- Outstanding customer credit
+- Inventory value
+- Total expenses
+- Pending payments
+
+Include a live activity feed showing:
+
+- Sales
+- Expenses
+- Payments
+- Stock movements
+- Credit entries
+- Supplier orders
+
+Each activity should show its source:
+
+Voice, Offline Voice Entry, Imported Record or Correction.
+
+Create contextual AI insights based on actual business data.
+
+Examples:
+
+"Your milk sales increased this week."
+
+"Your sugar stock may run out soon."
+
+"₹4,500 in customer credit is overdue."
+
+"Your expected cash is ₹300 higher than the recorded closing amount."
+
+Never display fabricated financial insights.
+
+---
+
+# 9. SALES AND BILLING
+
+Build a complete sales management module.
+
+Support:
+
+- Itemized sales
+- Quick sales
+- Multiple products
+- Discounts
+- Cash payments
+- UPI payments
+- Card payments
+- Bank transfers
+- Credit sales
+- Split payments
+
+Voice example:
+
+"दो किलो चावल और एक किलो दाल बेची।"
+
+The system should:
+
+1. Identify the products.
+2. Retrieve their selling prices.
+3. Calculate the total.
+4. Ask for payment details if missing.
+5. Update inventory.
+6. Record payment.
+7. Update cashbook.
+8. Update customer credit if applicable.
+9. Calculate cost of goods sold.
+10. Generate a receipt.
+11. Record the activity.
+
+Create professional digital receipts.
+
+Support PDF export, printing and sharing where available.
+
+Never mark a payment as verified unless a trusted payment integration confirms it.
+
+---
+
+# 10. INVENTORY MANAGEMENT
+
+Create a complete inventory module.
+
+Each product should contain:
+
+- Product name
+- Category
+- Brand
+- SKU
+- Barcode
+- Purchase price
+- Selling price
+- Quantity
+- Unit
+- Supplier
+- Minimum stock level
+- Expiry date
+- Batch information
+- Product image
+
+Support:
+
+- Stock addition
+- Stock reduction
+- Stock correction
+- Damaged stock
+- Expired stock
+- Sales returns
+- Purchase returns
+
+Create a visual stock health system:
+
+Healthy: Green
+
+Low Stock: Amber
+
+Out of Stock: Terracotta
+
+Expiring Soon: Amber Warning
+
+Display:
+
+- Current stock
+- Stock movement history
+- Product sales history
+- Profit margin
+- Supplier information
+- Reorder recommendation
+
+Stock must update automatically after confirmed sales and purchases.
+
+---
+
+# 11. DIGITAL KHATA AND LENDING RECORDS
+
+Build a complete customer credit management system.
+
+Each customer should have:
+
+- Name
+- Optional phone number
+- Outstanding balance
+- Credit history
+- Repayment history
+- Due dates
+- Credit limit
+- Notes
+
+Support:
+
+- Credit given
+- Partial repayment
+- Full repayment
+- Customer statements
+- Payment reminders
+- Customer-wise reports
+
+Voice examples:
+
+"रमेश को 500 रुपये उधार दिए।"
+
+"रमेश ने 200 रुपये वापस कर दिए।"
+
+"सीमा का कितना उधार बाकी है?"
+
+Display a beautiful customer profile with balance, transaction timeline and repayment history.
+
+Never treat credit given as cash received.
+
+---
+
+# 12. CASHBOOK AND OFFLINE CASH RECORDS
+
+Build a reliable cash management module.
+
+Support:
+
+- Opening balance
+- Cash sales
+- Cash purchases
+- Cash expenses
+- Cash received
+- Cash paid
+- Cash withdrawals
+- Cash deposits
+- Closing balance
+
+Allow the shopkeeper to record offline cash transactions through voice.
+
+Create an offline-first Progressive Web App.
+
+Use IndexedDB for local transaction storage.
+
+Implement:
+
+- Offline status
+- Pending synchronization queue
+- Duplicate prevention
+- Safe synchronization
+- Conflict handling
+- Transaction recovery
+
+At the end of the day, allow:
+
+"आज का cash closing कर दो।"
+
+Display:
+
+- Expected cash
+- Actual cash
+- Cash difference
+- Recorded transactions
+- Possible explanations
+
+Never silently change records to hide discrepancies.
+
+---
+
+# 13. REVENUE AND PROFIT CALCULATOR
+
+Create a powerful financial analytics module.
+
+Calculate:
+
+- Total revenue
+- Gross profit
+- Net operating profit
+- Cost of goods sold
+- Cashflow
+- Outstanding receivables
+- Inventory value
+- Average transaction value
+- Profit margin
+- Sales growth
+
+Provide:
+
+- Daily reports
+- Weekly reports
+- Monthly reports
+- Yearly reports
+- Product-wise profitability
+- Category-wise performance
+- Customer credit analysis
+- Expense analysis
+- Payment method breakdown
+
+Create elegant visual charts for sales, profit, expenses and cashflow.
+
+Allow voice questions:
+
+"इस महीने मेरी सबसे ज्यादा कमाई किस product से हुई?"
+
+"आज कितना profit हुआ?"
+
+"मेरे दुकान का total outstanding कितना है?"
+
+All financial calculations must be performed using deterministic application logic.
+
+Never allow the language model to invent financial totals.
+
+Use integer paise or exact decimal arithmetic for monetary calculations.
+
+Clearly distinguish revenue, gross profit, net profit and cash balance.
+
+---
+
+# 14. AI STOCK ORDER SUGGESTIONS
+
+Build an intelligent stock forecasting engine.
+
+Analyze:
+
+- Historical sales
+- Sales velocity
+- Current stock
+- Supplier lead time
+- Minimum stock level
+- Expiry dates
+- Seasonal demand when sufficient data exists
+- Available business cash
+
+Recommend:
+
+- Product to reorder
+- Suggested quantity
+- Estimated purchase cost
+- Expected stockout date
+- Supplier
+- Reason for recommendation
+
+Example:
+
+"You sell approximately 10 packets daily and have 15 remaining. Consider ordering 30 packets."
+
+Allow:
+
+- Approve
+- Edit quantity
+- Reject
+- Create purchase order
+
+Never place orders or spend money automatically.
+
+Clearly distinguish actual data from predictions.
+
+---
+
+# 15. SUPPLIER MARKETPLACE
+
+Create a local supplier marketplace.
+
+Features:
+
+- Supplier profiles
+- Product catalogues
+- Wholesale prices
+- Minimum order quantities
+- Delivery estimates
+- Supplier ratings
+- Product availability
+- Purchase orders
+- Order tracking
+- Reordering from previous orders
+
+Allow supplier comparison based on price, delivery time, minimum order and reliability.
+
+Use genuine integrations where available.
+
+If live supplier integrations are unavailable, create a clearly labelled demo marketplace with realistic sample data.
+
+Never present fictional suppliers as verified businesses.
+
+---
+
+# 16. REMINDERS AND BUSINESS AUTOMATION
+
+Create a smart reminder center.
+
+Reminder categories:
+
+- Customer credit due
+- Supplier payment
+- Low stock
+- Product expiry
+- Purchase order follow-up
+- Cash closing
+- Daily report
+- Weekly summary
+- Pending transaction
+- Payment reconciliation
+
+Allow reminders to be created through voice.
+
+Example:
+
+"कल सुबह 10 बजे supplier को payment की reminder देना।"
+
+Support:
+
+- Recurring reminders
+- Snooze
+- Complete
+- Reschedule
+- In-app notifications
+- Push notifications where supported
+- Audio alerts while the application is active
+
+Never claim that a notification was delivered unless the system confirms it.
+
+---
+
+# 17. TAX AND GST RECORDS
+
+Create a tax record management module for Indian small businesses.
+
+Support:
+
+- GSTIN
+- GST invoice details
+- Taxable value
+- CGST
+- SGST
+- IGST
+- GST rate
+- Purchase invoices
+- Sales invoices
+- Tax periods
+- Non-GST mode
+
+Allow downloadable reports for accountant review.
+
+Do not claim to file official GST returns unless a legitimate filing integration exists.
+
+Clearly distinguish bookkeeping records from verified tax compliance.
+
+---
+
+# 18. DAILY LOG AND ACTIVITY HISTORY
+
+Create a chronological daily business journal.
+
+Automatically record:
+
+- Sales
+- Purchases
+- Expenses
+- Credit entries
+- Repayments
+- Stock changes
+- Supplier orders
+- Reminders
+- Cashbook activities
+- Corrections
+
+Every activity must have:
+
+- Unique activity ID
+- Timestamp
+- Activity type
+- Description
+- Amount where applicable
+- Source
+- Related records
+- Previous and updated values where relevant
+
+Allow:
+
+- Date filtering
+- Search
+- Voice summary
+- Export
+- Transaction correction
+
+Voice command:
+
+"आज दुकान में क्या-क्या हुआ?"
+
+The assistant should narrate a summary of the day's activities.
+
+Financial history must be auditable.
+
+Corrections should create reversal or adjustment entries rather than silently deleting important financial records.
+
+---
+
+# 19. CUSTOMER GROWTH AND MARKETING
+
+Add useful business growth features.
+
+Customer loyalty:
+
+- Purchase history
+- Loyalty points
+- Rewards
+- Repeat customer insights
+
+Local marketing:
+
+- Digital shop profile
+- Shareable product catalogue
+- Festival offers
+- WhatsApp-ready promotional messages
+- Discount campaigns
+- Customer announcements
+
+Business growth insights:
+
+- High-margin products
+- Slow-moving products
+- Popular product combinations
+- Products to promote
+- Customer retention opportunities
+
+Do not send marketing messages without explicit shopkeeper approval.
+
+---
+
+# 20. OFFLINE-FIRST ARCHITECTURE
+
+Offline support is a core requirement.
+
+The shopkeeper must be able to record cash sales, expenses, stock changes and customer credit even when the internet is unavailable.
+
+Use:
+
+- IndexedDB
+- Service worker
+- PWA architecture
+- Local transaction queue
+- Unique transaction identifiers
+- Idempotent synchronization
+
+When offline:
+
+1. Capture audio using a supported local speech service where available.
+2. Process the transaction locally when possible.
+3. Save the confirmed transaction securely.
+4. Display an offline indicator.
+5. Queue the transaction for synchronization.
+6. Sync when connectivity returns.
+7. Prevent duplicate transactions.
+
+Important:
+
+Cloud-based speech recognition and AI may not work without internet.
+
+Do not claim complete offline AI functionality unless a genuine offline model is implemented.
+
+Provide a clear offline capability indicator and graceful fallback.
+
+---
+
+# 21. HACKATHON DEMO MODE
+
+Create a dedicated interactive demo for judges.
+
+Demo business:
+
+"Sharma Kirana Store"
+
+Seed the demo with:
+
+- 50 grocery products
+- 15 customers
+- 5 suppliers
+- 30 days of sales
+- Expenses
+- Customer credit
+- Purchase records
+- Cashbook entries
+- Stock movements
+- Pending reminders
+
+Provide a prominent button:
+
+"Experience VyaaparSetu"
+
+The judge should be able to:
+
+1. Speak a Hindi transaction.
+2. See the transcript.
+3. Confirm the transaction.
+4. Watch the stock update.
+5. Watch customer credit update.
+6. Hear the confirmation.
+7. Ask for today's profit.
+8. See an AI stock recommendation.
+9. Approve a purchase order.
+
+Create a guided demo journey that takes approximately 60–90 seconds.
+
+Clearly label all sample data.
+
+Allow the demo to reset to its original state.
+
+Never use fake payment confirmations or pretend integrations.
+
+---
+
+# 22. TECHNICAL ARCHITECTURE
+
+Recommended technology stack:
+
+Frontend:
+React + TypeScript + Vite
+
+Styling:
+Tailwind CSS + shadcn/ui
+
+Icons:
+Lucide React
+
+Animation:
+Framer Motion or motion/react
+
+Backend:
+Supabase
+
+Database:
+PostgreSQL
+
+Authentication:
+Supabase Auth
+
+Storage:
+Supabase Storage
+
+Realtime:
+Supabase Realtime where appropriate
+
+Offline:
+IndexedDB + service worker + PWA
+
+AI:
+Provider-independent AI service layer
+
+Speech:
+Configurable Hindi/English speech-to-text and text-to-speech providers
+
+Use a modular architecture.
+
+Core database tables:
+
+- users
+- shops
+- shop_members
+- products
+- inventory_movements
+- customers
+- customer_credit_entries
+- suppliers
+- sales
+- sale_items
+- purchases
+- purchase_items
+- expenses
+- payments
+- cashbook_entries
+- tax_records
+- invoices
+- reminders
+- purchase_orders
+- marketplace_orders
+- activity_logs
+- voice_sessions
+- daily_reports
+
+Implement:
+
+- Foreign keys
+- Database constraints
+- Row-level security
+- Atomic transactions
+- Unique transaction IDs
+- Proper indexes
+- Append-only financial history
+- Shop-level data isolation
+
+Never expose private API keys in frontend code.
+
+---
+
+# 23. SECURITY AND TRUST
+
+Implement:
+
+- Secure authentication
+- Shop-level access control
+- Row-level security
+- Server-side validation
+- API rate limiting
+- Secure file uploads
+- Environment variables
+- Data export
+- Account deletion
+- Voice history controls
+
+Never store UPI PINs, OTPs or banking passwords.
+
+Minimize voice recording retention.
+
+Allow shopkeepers to control transcript history and delete permitted data.
+
+Every financial transaction must be traceable.
+
+Require explicit confirmation before:
+
+- Deleting important records
+- Creating purchase orders
+- Sending customer messages
+- Recording uncertain financial transactions
+- Performing irreversible operations
+
+---
+
+# 24. DESIGN AND PERFORMANCE REQUIREMENTS
+
+The application must be:
+
+- Mobile-first
+- Responsive
+- Accessible
+- Fast
+- Reliable
+- Optimized for low-end Android devices
+- Suitable for slower internet connections
+
+Implement:
+
+- Large touch targets
+- Readable typography
+- Strong contrast
+- Screen-reader labels
+- Keyboard accessibility
+- Reduced-motion support
+- Audio controls
+- Visual feedback for every voice action
+
+Optimize images, animations, database queries and unnecessary rerenders.
+
+Do not sacrifice usability for visual effects.
+
+---
+
+# 25. DEVELOPMENT WORKFLOW
+
+Do not attempt to build the entire product in one uncontrolled generation.
+
+Build in phases.
+
+### Phase 1 — Visual foundation
+
+Create the complete design system, landing page, responsive application shell, dashboard and animated voice assistant interface.
+
+Use realistic sample data.
+
+### Phase 2 — Database and authentication
+
+Implement Supabase authentication, shop profiles, database schema and data isolation.
+
+### Phase 3 — Voice intelligence
+
+Implement audio capture, transcription, language detection, intent extraction, confirmation flow and spoken responses.
+
+### Phase 4 — Core business operations
+
+Implement sales, inventory, khata, cashbook, expenses and transaction history.
+
+### Phase 5 — Business intelligence
+
+Implement revenue, profit calculations, reports, reminders and stock recommendations.
+
+### Phase 6 — Advanced features
+
+Implement supplier marketplace, purchase orders, GST records, customer loyalty and marketing.
+
+### Phase 7 — Offline and production readiness
+
+Implement offline synchronization, security, testing, performance optimization and deployment.
+
+After every phase:
+
+- Verify the application.
+- Fix errors.
+- Test major workflows.
+- Preserve the existing design.
+- Keep code modular.
+- Do not rewrite unrelated components.
+- Commit working changes to GitHub.
+
+---
+
+# 26. FINAL ACCEPTANCE CRITERIA
+
+The application is not complete until:
+
+- Every major navigation item works.
+- Every important button performs a real action.
+- Voice input works where speech services are configured.
+- Hindi and English interaction is supported.
+- Audio output works where configured.
+- Transactions persist after refresh.
+- Sales update inventory correctly.
+- Credit balances are accurate.
+- Cashbook calculations are correct.
+- Financial calculations use exact arithmetic.
+- Offline records are preserved.
+- Synchronization prevents duplicates.
+- Activity history is traceable.
+- Demo data is realistic and clearly labelled.
+- No fake integrations are presented as real.
+- The UI works on mobile and desktop.
+- Animations are smooth and accessible.
+- Loading, empty and error states are polished.
+- The application can be deployed.
+
+Create a professional README containing:
+
+- Project overview
+- Features
+- Technology stack
+- Installation instructions
+- Environment variables
+- Database schema
+- AI provider configuration
+- Speech service configuration
+- Offline architecture
+- Deployment instructions
+- Demo instructions
+
+---
+
+# FINAL PRODUCT DIRECTIVE
+
+VyaaparSetu must be visually unforgettable but operationally simple.
+
+The shopkeeper should never feel that they are using complicated accounting software.
+
+They should feel that they are talking to an intelligent assistant who understands their shop, their customers, their stock and their business.
+
+Make voice the primary interaction.
+
+Make the dashboard the business command center.
+
+Make the Indian marketplace the visual identity.
+
+Make every transaction reliable.
+
+Make every activity transparent.
+
+Make every animation meaningful.
+
+Make every financial insight accurate.
+
+Build a product that a national-level hackathon judge can experience in 60 seconds and immediately understand how it could transform the lives of India's local shopkeepers.
+
+Do not stop at a static UI prototype.
+
+Build a functional, testable and deployable application with real business logic, persistent data and clearly defined integrations.

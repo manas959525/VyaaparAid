@@ -1,0 +1,6 @@
+{
+  "name": "VyaaparSetu — Voice-First OS for India's Kirana Stores",
+  "description": "AI-powered voice-first operating system empowering India's neighborhood kirana stores to manage sales, inventory, digital khata, cashbook, GST records, and business insights in Hindi and English.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

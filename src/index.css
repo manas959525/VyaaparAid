@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-forest: #173F35;
+  --color-forest-deep: #0C2923;
+  --color-ivory: #F8F5EE;
+  --color-cream: #EEE6D7;
+  --color-terracotta: #C65A3A;
+  --color-saffron: #E8A83E;
+  --color-mint: #D8E8D8;
+  --color-charcoal: #242521;
+}
+
+@layer base {
+  :root {
+    --bg-ivory: #F8F5EE;
+    --bg-cream: #EEE6D7;
+    --ink-charcoal: #242521;
+    --brand-forest: #173F35;
+    --brand-deep: #0C2923;
+    --accent-terracotta: #C65A3A;
+    --accent-saffron: #E8A83E;
+    --tint-mint: #D8E8D8;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-ivory);
+    color: var(--ink-charcoal);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle paper grain and market architectural trellis */
+.market-paper-bg {
+  background-color: #F8F5EE;
+  background-image:
+    radial-gradient(circle at 85% 12%, rgba(232, 168, 62, 0.10) 0%, transparent 42%),
+    radial-gradient(circle at 10% 80%, rgba(23, 63, 53, 0.06) 0%, transparent 45%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(23, 63, 53, 0.015) 0px,
+      rgba(23, 63, 53, 0.015) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+.market-awning-stripe {
+  background-image: repeating-linear-gradient(
+    90deg,
+    #173F35 0px,
+    #173F35 28px,
+    #EEE6D7 28px,
+    #EEE6D7 56px
+  );
+}
+
+@keyframes vyaaparWave {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-vyaapar-wave {
+  transform-origin: center;
+  animation: vyaaparWave 1.15s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
